@@ -1,1 +1,800 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portal tools serba bisa dengan integrasi API stabil." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Fik API Hub</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #070b14;
+      --card-bg: rgba(19, 27, 39, 0.6);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #7f5af0;
+      --accent-soft: rgba(127, 90, 240, 0.14);
+      --text: #f8faff;
+      --text-muted: #9aa5c3;
+      --gradient: radial-gradient(circle at top, rgba(127, 90, 240, 0.35), transparent 60%),
+                  radial-gradient(circle at bottom, rgba(16, 185, 129, 0.28), transparent 55%),
+                  linear-gradient(160deg, rgba(15, 23, 42, 0.85), rgba(12, 15, 25, 0.92));
+    }
 
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--gradient), #070b14;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      width: min(1100px, 94vw);
+      padding: 80px 0 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: auto 15% -30px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(127, 90, 240, 0.16);
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.75rem, 4vw, 3.6rem);
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    p.lead {
+      margin: 0;
+      max-width: 640px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 8;
+      backdrop-filter: saturate(1.4) blur(12px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 14px 0;
+    }
+
+    .nav-inner {
+      width: min(1100px, 92vw);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .menu-links {
+      display: flex;
+      gap: clamp(10px, 1.6vw, 18px);
+      flex-wrap: wrap;
+    }
+
+    .menu-links a {
+      color: var(--text-muted);
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .menu-links a:hover,
+    .menu-links a:focus {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    main {
+      width: min(1100px, 94vw);
+      padding: 60px 0 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+    }
+
+    section {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      position: relative;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      inset: -60px 40% auto;
+      height: 120px;
+      background: linear-gradient(180deg, rgba(127, 90, 240, 0.18), transparent);
+      opacity: 0.4;
+      z-index: -1;
+      filter: blur(40px);
+    }
+
+    section:nth-of-type(even)::before {
+      inset: -60px auto auto 40%;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.22), transparent);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+      font-weight: 600;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 420px;
+      line-height: 1.65;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(127, 90, 240, 0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-6px);
+      border-color: rgba(127, 90, 240, 0.45);
+      box-shadow: 0 24px 50px rgba(14, 16, 32, 0.55);
+    }
+
+    .card:hover::after,
+    .card:focus-within::after {
+      opacity: 1;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .endpoint {
+      font-family: 'JetBrains Mono', Menlo, Consolas, Monaco, "Courier New", monospace;
+      font-size: 0.86rem;
+      color: #cbd5f5;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 8px 10px;
+      border-radius: 10px;
+      word-break: break-all;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .card form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 14, 24, 0.8);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      resize: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: rgba(127, 90, 240, 0.7);
+      box-shadow: 0 0 0 2px rgba(127, 90, 240, 0.2);
+    }
+
+    button {
+      padding: 12px 18px;
+      background: linear-gradient(135deg, rgba(127, 90, 240, 0.95), rgba(56, 189, 248, 0.85));
+      border: none;
+      border-radius: 999px;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 30px rgba(56, 189, 248, 0.25);
+    }
+
+    .result {
+      padding: 12px 14px;
+      background: rgba(10, 14, 24, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #d7e4ff;
+      max-height: 320px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .running {
+      opacity: 0.6;
+      pointer-events: none;
+      position: relative;
+    }
+
+    .running::after {
+      content: "Processing...";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(7, 11, 20, 0.75);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .split {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    footer {
+      width: 100%;
+      padding: 40px 0 60px;
+      background: rgba(7, 11, 20, 0.88);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-inner {
+      width: min(1100px, 92vw);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .developer-card {
+      background: rgba(10, 14, 24, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .developer-card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .developer-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .contact-list a {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .credit {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 780px) {
+      header {
+        padding-top: 60px;
+      }
+
+      nav {
+        position: static;
+      }
+
+      .menu-links {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .menu-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <span class="logo">Fik API Hub</span>
+      <div class="menu-links">
+        <a href="#download">Download</a>
+        <a href="#crypto">Encrypt & Decrypt</a>
+        <a href="#voucher">Voucher</a>
+        <a href="#tools">Tools</a>
+        <a href="#search">Search</a>
+        <a href="#islamic">Islamic</a>
+        <a href="#image">Image Creator</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <span class="badge">API Gateway</span>
+    <h1>Integrasi API serba bisa untuk kebutuhan kreatifmu</h1>
+    <p class="lead">Kumpulkan semua layanan download, tools kreatif, hingga utilitas produktivitas dalam satu antarmuka modern. Semua request terkoneksi langsung ke <strong>Fik API</strong> agar lebih stabil dan cepat.</p>
+    <div class="split">
+      <div class="card">
+        <h3>Penggunaan mudah</h3>
+        <p>Masukkan parameter sesuai kebutuhan, tekan request, dan lihat hasil JSON yang siap dipakai. Tidak perlu setup tambahan.</p>
+      </div>
+      <div class="card">
+        <h3>Pemantauan realtime</h3>
+        <p>Setiap formulir menampilkan respon API mentah untuk memudahkan debugging maupun integrasi lanjutan.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="download">
+      <div class="section-head">
+        <h2>Download Services</h2>
+        <p>Gunakan URL konten untuk mengunduh video, musik, atau file favoritmu dari berbagai platform.</p>
+      </div>
+      <div class="grid">
+        <!-- Download cards rendered by JS -->
+      </div>
+    </section>
+
+    <section id="crypto">
+      <div class="section-head">
+        <h2>Encrypt & Decrypt</h2>
+        <p>Pilih metode single/double key untuk mengenkripsi maupun mendekripsi teks sensitif.</p>
+      </div>
+      <div class="grid">
+        <!-- Crypto cards rendered by JS -->
+      </div>
+    </section>
+
+    <section id="voucher">
+      <div class="section-head">
+        <h2>Cek Voucher Paket Data</h2>
+        <p>Isi kode voucher atau nomor tujuan lalu lakukan pengecekan status voucher.</p>
+      </div>
+      <div class="grid">
+        <!-- Voucher cards rendered by JS -->
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="section-head">
+        <h2>Utility Tools</h2>
+        <p>Kumpulan alat praktis mulai dari cuaca, gempa, hingga generator teks untuk mendukung aktivitas harianmu.</p>
+      </div>
+      <div class="grid">
+        <!-- Tools cards rendered by JS -->
+      </div>
+    </section>
+
+    <section id="search">
+      <div class="section-head">
+        <h2>Search Engine</h2>
+        <p>Cari konten di Playstore, YouTube, Pinterest, dan lain-lain secara instan.</p>
+      </div>
+      <div class="grid">
+        <!-- Search cards rendered by JS -->
+      </div>
+    </section>
+
+    <section id="islamic">
+      <div class="section-head">
+        <h2>Islamic Service</h2>
+        <p>Dapatkan jadwal sholat berdasarkan kota pilihanmu.</p>
+      </div>
+      <div class="grid">
+        <!-- Islamic cards rendered by JS -->
+      </div>
+    </section>
+
+    <section id="image">
+      <div class="section-head">
+        <h2>Image Creator Suite</h2>
+        <p>Eksplor fitur pengolahan dan generasi gambar otomatis dari berbagai gaya.</p>
+      </div>
+      <div class="grid">
+        <!-- Image cards rendered by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer id="about">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="developer-card">
+          <h3>Tentang Developer</h3>
+          <p>Website ini dikembangkan oleh <strong>Arifin Nugraha</strong>, pecinta teknologi dan otomasi API. Fokus pada desain modern, performa stabil, dan kemudahan integrasi.</p>
+          <div class="contact-list">
+            <a href="mailto:arifin.dev@example.com">Email</a>
+            <a href="https://github.com/arifinnugraha" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://t.me/arifin_dev" target="_blank" rel="noopener">Telegram</a>
+          </div>
+        </div>
+        <div class="developer-card">
+          <h3>About This Portal</h3>
+          <p>Integrasi langsung dengan <strong>Fik API</strong> memastikan request tetap stabil. Setiap layanan memiliki form parameter yang jelas dan menampilkan hasil asli respon API.</p>
+        </div>
+      </div>
+      <span class="credit">© 2025 Fik API Hub. Crafted by Arifin Nugraha.</span>
+    </div>
+  </footer>
+
+  <script>
+    const sections = {
+      download: {
+        description: "Masukkan URL sumber konten untuk mengunduh.",
+        fields: [
+          { name: "url", label: "URL Konten", placeholder: "https://...", required: true },
+        ],
+        endpoints: [
+          { name: "TikTok", url: "https://api.fikmydomainsz.xyz/download/tiktok" },
+          { name: "Facebook", url: "https://api.fikmydomainsz.xyz/download/facebook" },
+          { name: "Pinterest", url: "https://api.fikmydomainsz.xyz/download/pinterest" },
+          { name: "CapCut", url: "https://api.fikmydomainsz.xyz/download/capcut" },
+          { name: "Snack Video", url: "https://api.fikmydomainsz.xyz/download/snackvideo" },
+          { name: "MediaFire", url: "https://api.fikmydomainsz.xyz/download/mediafire" },
+          { name: "Spotify", url: "https://api.fikmydomainsz.xyz/download/spotify" },
+          { name: "XNXX", url: "https://api.fikmydomainsz.xyz/download/xnxx" },
+          { name: "TeraBox", url: "https://api.fikmydomainsz.xyz/download/terabox" },
+        ],
+      },
+      crypto: {
+        description: "Isi teks dan kunci sesuai metode enkripsi/dekripsi.",
+        endpoints: [
+          {
+            name: "Encrypt Single Key",
+            url: "https://api.fikmydomainsz.xyz/crypto/encrypt",
+            method: "GET",
+            fields: [
+              { name: "text", label: "Teks", required: true },
+              { name: "key", label: "Key", required: true },
+            ],
+          },
+          {
+            name: "Encrypt Double Key",
+            url: "https://api.fikmydomainsz.xyz/crypto/encrypt2",
+            method: "GET",
+            fields: [
+              { name: "text", label: "Teks", required: true },
+              { name: "key1", label: "Key 1", required: true },
+              { name: "key2", label: "Key 2", required: true },
+            ],
+          },
+          {
+            name: "Decrypt Single Key",
+            url: "https://api.fikmydomainsz.xyz/crypto/decrypt",
+            method: "GET",
+            fields: [
+              { name: "text", label: "Cipher Text", required: true },
+              { name: "key", label: "Key", required: true },
+            ],
+          },
+          {
+            name: "Decrypt Double Key",
+            url: "https://api.fikmydomainsz.xyz/crypto/decrypt",
+            method: "GET",
+            fields: [
+              { name: "text", label: "Cipher Text", required: true },
+              { name: "key1", label: "Key 1", required: true },
+              { name: "key2", label: "Key 2", required: true },
+            ],
+          },
+        ],
+      },
+      voucher: {
+        description: "Masukkan nomor atau kode voucher untuk pengecekan.",
+        endpoints: [
+          { name: "Axis", url: "https://api.fikmydomainsz.xyz/voucher/axis", fields: [ { name: "number", label: "Nomor / Kode", required: true } ] },
+          { name: "By.U", url: "https://api.fikmydomainsz.xyz/voucher/byu", fields: [ { name: "number", label: "Nomor / Kode", required: true } ] },
+          { name: "Indosat", url: "https://api.fikmydomainsz.xyz/voucher/indosat", fields: [ { name: "number", label: "Nomor / Kode", required: true } ] },
+          { name: "Smartfren", url: "https://api.fikmydomainsz.xyz/voucher/smartfren", fields: [ { name: "number", label: "Nomor / Kode", required: true } ] },
+          { name: "Telkomsel", url: "https://api.fikmydomainsz.xyz/voucher/telkomsel", fields: [ { name: "number", label: "Nomor / Kode", required: true } ] },
+          { name: "XL", url: "https://api.fikmydomainsz.xyz/voucher/xl", fields: [ { name: "number", label: "Nomor / Kode", required: true } ] },
+        ],
+      },
+      tools: {
+        description: "Parameter menyesuaikan layanan, contoh: kota, url, teks, dsb.",
+        endpoints: [
+          { name: "Cek Cuaca", url: "https://api.fikmydomainsz.xyz/tools/cekcuaca", fields: [ { name: "kota", label: "Nama Kota", required: true } ] },
+          { name: "Cek Gempa", url: "https://api.fikmydomainsz.xyz/tools/cekgempa", fields: [] },
+          { name: "Convert Module", url: "https://api.fikmydomainsz.xyz/tools/convert", fields: [ { name: "code", label: "Source Code", type: "textarea", required: true }, { name: "type", label: "Type (to-cjs / to-esm)", required: true, placeholder: "to-cjs" } ] },
+          { name: "Emoji Mix", url: "https://api.fikmydomainsz.xyz/tools/emojimix", fields: [ { name: "emoji1", label: "Emoji 1", required: true }, { name: "emoji2", label: "Emoji 2", required: true } ] },
+          { name: "Emoji to GIF", url: "https://api.fikmydomainsz.xyz/tools/emojitogif", fields: [ { name: "emoji", label: "Emoji", required: true } ] },
+          { name: "Font Interceptor", url: "https://api.fikmydomainsz.xyz/tools/fontinterceptor", fields: [ { name: "text", label: "Teks", required: true } ] },
+          { name: "Get Code", url: "https://api.fikmydomainsz.xyz/tools/getcode", fields: [ { name: "url", label: "URL Target", required: true } ] },
+          { name: "Info QR", url: "https://api.fikmydomainsz.xyz/tools/infoqris", fields: [ { name: "text", label: "Kode QR (teks)", required: true } ] },
+          { name: "Kode Pos", url: "https://api.fikmydomainsz.xyz/tools/kodepos", fields: [ { name: "kode", label: "Kode Pos", required: true } ] },
+          { name: "NIK Parser", url: "https://api.fikmydomainsz.xyz/tools/nik", fields: [ { name: "nik", label: "Nomor NIK", required: true } ] },
+          { name: "OCR", url: "https://api.fikmydomainsz.xyz/tools/ocr", fields: [ { name: "url", label: "URL Gambar", required: true } ] },
+          { name: "Spam NGL Turbo", url: "https://api.fikmydomainsz.xyz/tools/spamngl", fields: [ { name: "username", label: "Username NGL", required: true }, { name: "message", label: "Pesan", required: true } ] },
+          { name: "Screenshot Web", url: "https://api.fikmydomainsz.xyz/tools/ssweb", fields: [ { name: "url", label: "URL Website", required: true } ] },
+          { name: "TikTok Hashtags", url: "https://api.fikmydomainsz.xyz/tools/tiktokhashtags", fields: [ { name: "query", label: "Kata Kunci", required: true } ] },
+          { name: "Cek Web", url: "https://api.fikmydomainsz.xyz/tools/webcheck", fields: [ { name: "url", label: "URL Website", required: true } ] },
+          { name: "Web to ZIP", url: "https://api.fikmydomainsz.xyz/tools/web2zip", fields: [ { name: "url", label: "URL Website", required: true } ] },
+        ],
+      },
+      search: {
+        description: "Masukkan kata kunci atau query sesuai layanan.",
+        endpoints: [
+          { name: "Playstore", url: "https://api.fikmydomainsz.xyz/search/playstore", fields: [ { name: "query", label: "Keyword", required: true } ] },
+          { name: "Sfile", url: "https://api.fikmydomainsz.xyz/search/sfile", fields: [ { name: "query", label: "Keyword", required: true } ] },
+          { name: "TikTok", url: "https://api.fikmydomainsz.xyz/search/tiktok", fields: [ { name: "query", label: "Keyword", required: true } ] },
+          { name: "YouTube", url: "https://api.fikmydomainsz.xyz/search/youtube", fields: [ { name: "query", label: "Keyword", required: true } ] },
+          { name: "Pinterest", url: "https://api.fikmydomainsz.xyz/search/pinterest", fields: [ { name: "query", label: "Keyword", required: true } ] },
+          { name: "KBBI", url: "https://api.fikmydomainsz.xyz/search/kbbi", fields: [ { name: "query", label: "Kata", required: true } ] },
+        ],
+      },
+      islamic: {
+        description: "Pilih kota untuk melihat jadwal sholat harian.",
+        endpoints: [
+          { name: "Jadwal Sholat", url: "https://api.fikmydomainsz.xyz/islamic/kota", fields: [ { name: "kota", label: "Nama Kota", required: true } ] },
+        ],
+      },
+      image: {
+        description: "Eksplor generator & enhancer gambar otomatis.",
+        endpoints: [
+          { name: "Brat", url: "https://api.fikmydomainsz.xyz/imagecreator/brat", fields: [ { name: "text", label: "Prompt", required: true } ] },
+          { name: "Brat Video", url: "https://api.fikmydomainsz.xyz/imagecreator/bratvid", fields: [ { name: "text", label: "Prompt", required: true } ] },
+          { name: "IQC", url: "https://api.fikmydomainsz.xyz/imagecreator/iqc", fields: [ { name: "text", label: "Prompt", required: true } ] },
+          { name: "Nulis Kertas", url: "https://api.fikmydomainsz.xyz/imagecreator/nulis", fields: [ { name: "text", label: "Teks", required: true } ] },
+          { name: "Remini", url: "https://api.fikmydomainsz.xyz/imagecreator/remini", fields: [ { name: "url", label: "URL Foto", required: true } ] },
+          { name: "Remove Background", url: "https://api.fikmydomainsz.xyz/imagecreator/removebg", fields: [ { name: "url", label: "URL Foto", required: true } ] },
+          { name: "To Chibi", url: "https://api.fikmydomainsz.xyz/imagecreator/tochibi", fields: [ { name: "url", label: "URL Foto", required: true } ] },
+          { name: "To Figure", url: "https://api.fikmydomainsz.xyz/imagecreator/tofigur", fields: [ { name: "url", label: "URL Foto", required: true } ] },
+          { name: "To Gunung", url: "https://api.fikmydomainsz.xyz/imagecreator/togunung", fields: [ { name: "url", label: "URL Foto", required: true } ] },
+          { name: "To Hitam", url: "https://api.fikmydomainsz.xyz/imagecreator/tohitam", fields: [ { name: "url", label: "URL Foto", required: true } ] },
+          { name: "Text to Image", url: "https://api.fikmydomainsz.xyz/imagecreator/txt2img", fields: [ { name: "text", label: "Prompt", required: true } ] },
+          { name: "Unblur Photo", url: "https://api.fikmydomainsz.xyz/imagecreator/unblur", fields: [ { name: "url", label: "URL Foto", required: true } ] },
+          { name: "Upscale", url: "https://api.fikmydomainsz.xyz/imagecreator/upscale", fields: [ { name: "url", label: "URL Foto", required: true } ] },
+        ],
+      },
+    };
+
+    function createField(field) {
+      const wrapper = document.createElement('label');
+      wrapper.textContent = field.label;
+      wrapper.style.display = 'flex';
+      wrapper.style.flexDirection = 'column';
+      wrapper.style.gap = '8px';
+      wrapper.style.fontSize = '0.9rem';
+
+      const input = field.type === 'textarea' ? document.createElement('textarea') : document.createElement('input');
+      input.name = field.name;
+      input.placeholder = field.placeholder || '';
+      if (field.required) input.required = true;
+      if (field.type === 'textarea') {
+        input.rows = field.rows || 4;
+      }
+      wrapper.appendChild(input);
+      return wrapper;
+    }
+
+    function createCard(endpoint, defaultFields) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const title = document.createElement('h3');
+      title.textContent = endpoint.name;
+
+      const endpointTag = document.createElement('div');
+      endpointTag.className = 'endpoint';
+      endpointTag.textContent = endpoint.url;
+
+      const description = document.createElement('p');
+      description.textContent = endpoint.description || '';
+
+      const form = document.createElement('form');
+      form.dataset.endpoint = endpoint.url;
+      form.dataset.method = endpoint.method || 'GET';
+
+      const fields = endpoint.fields || defaultFields || [];
+      fields.forEach((field) => form.appendChild(createField(field)));
+
+      const submit = document.createElement('button');
+      submit.type = 'submit';
+      submit.textContent = 'Kirim Request';
+      form.appendChild(submit);
+
+      const result = document.createElement('pre');
+      result.className = 'result';
+      result.textContent = 'Hasil respon akan tampil di sini.';
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const params = new URLSearchParams();
+        const method = form.dataset.method || 'GET';
+        const endpointUrl = form.dataset.endpoint;
+        form.classList.add('running');
+        result.textContent = 'Mengirim request...';
+
+        for (const [key, value] of formData.entries()) {
+          if (value !== '') {
+            params.append(key, value);
+          }
+        }
+
+        let response;
+        let dataText = '';
+        try {
+          if (method.toUpperCase() === 'POST') {
+            response = await fetch(endpointUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(Object.fromEntries(formData.entries())),
+            });
+          } else {
+            const connector = endpointUrl.includes('?') ? '&' : '?';
+            const url = params.toString() ? `${endpointUrl}${connector}${params.toString()}` : endpointUrl;
+            response = await fetch(url);
+          }
+          dataText = await response.text();
+        } catch (error) {
+          dataText = JSON.stringify({ error: 'Gagal terhubung ke API', detail: error.message }, null, 2);
+        }
+
+        form.classList.remove('running');
+        try {
+          const json = JSON.parse(dataText);
+          result.textContent = JSON.stringify(json, null, 2);
+        } catch (err) {
+          result.textContent = dataText;
+        }
+      });
+
+      card.append(title, endpointTag);
+      if (description.textContent) card.appendChild(description);
+      card.append(form, result);
+      return card;
+    }
+
+    function renderSection(sectionId, config) {
+      const container = document.querySelector(`#${sectionId} .grid`);
+      if (!container) return;
+      config.endpoints.forEach((endpoint) => {
+        const card = createCard(endpoint, config.fields);
+        container.appendChild(card);
+      });
+    }
+
+    Object.entries(sections).forEach(([key, config]) => renderSection(key, config));
+  </script>
+</body>
+</html>
