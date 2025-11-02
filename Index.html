@@ -1,1 +1,1467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-API Tools Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --dark-light: #334155;
+            --light: #f1f5f9;
+            --white: #ffffff;
+            --text: #0f172a;
+            --text-light: #64748b;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu li a {
+            text-decoration: none;
+            color: var(--text);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-menu li a:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Section */
+        .section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, var(--light) 0%, #e2e8f0 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-card h3 i {
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Form */
+        .api-form {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Result Box */
+        .result-box {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .result-box.success {
+            background: #d1fae5;
+            border: 2px solid var(--success);
+            display: block;
+        }
+
+        .result-box.error {
+            background: #fee2e2;
+            border: 2px solid var(--danger);
+            display: block;
+        }
+
+        .result-box.info {
+            background: #dbeafe;
+            border: 2px solid var(--primary);
+            display: block;
+        }
+
+        .result-content {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .result-content img,
+        .result-content video {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .result-content pre {
+            background: var(--dark);
+            color: var(--white);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        /* Developer Section */
+        .developer-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .developer-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .developer-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .developer-title {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .developer-bio {
+            max-width: 600px;
+            margin: 1rem auto;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--white);
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid var(--light);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--white);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            border-radius: 20px 20px 0 0;
+        }
+
+        footer p {
+            color: var(--text-light);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 90%;
+            max-height: 90%;
+            overflow: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-code"></i> Multi-API Tools
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home" onclick="showSection('home')"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#download" onclick="showSection('download')"><i class="fas fa-download"></i> Download</a></li>
+                    <li><a href="#crypto" onclick="showSection('crypto')"><i class="fas fa-lock"></i> Encrypt/Decrypt</a></li>
+                    <li><a href="#voucher" onclick="showSection('voucher')"><i class="fas fa-ticket"></i> Voucher</a></li>
+                    <li><a href="#tools" onclick="showSection('tools')"><i class="fas fa-tools"></i> Tools</a></li>
+                    <li><a href="#search" onclick="showSection('search')"><i class="fas fa-search"></i> Search</a></li>
+                    <li><a href="#islamic" onclick="showSection('islamic')"><i class="fas fa-mosque"></i> Islamic</a></li>
+                    <li><a href="#imagecreator" onclick="showSection('imagecreator')"><i class="fas fa-image"></i> Image Creator</a></li>
+                    <li><a href="#developer" onclick="showSection('developer')"><i class="fas fa-user"></i> Developer</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1><i class="fas fa-rocket"></i> Multi-API Tools Platform</h1>
+                <p>Platform lengkap dengan berbagai tools dan API untuk memudahkan pekerjaan Anda. Download konten, encrypt/decrypt data, cek voucher, dan masih banyak lagi!</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card" onclick="showSection('download')">
+                    <h3><i class="fas fa-download"></i> Download Tools</h3>
+                    <p>Download konten dari TikTok, Facebook, Pinterest, Spotify, dan lainnya</p>
+                </div>
+                <div class="feature-card" onclick="showSection('crypto')">
+                    <h3><i class="fas fa-lock"></i> Encrypt/Decrypt</h3>
+                    <p>Enkripsi dan dekripsi data dengan single atau double key</p>
+                </div>
+                <div class="feature-card" onclick="showSection('voucher')">
+                    <h3><i class="fas fa-ticket"></i> Cek Voucher</h3>
+                    <p>Cek voucher provider: Axis, By.U, Indosat, Smartfren, Telkomsel, XL</p>
+                </div>
+                <div class="feature-card" onclick="showSection('tools')">
+                    <h3><i class="fas fa-tools"></i> Tools</h3>
+                    <p>16+ tools berguna: cek cuaca, gempa, convert, OCR, dan lainnya</p>
+                </div>
+                <div class="feature-card" onclick="showSection('search')">
+                    <h3><i class="fas fa-search"></i> Search</h3>
+                    <p>Cari konten di PlayStore, Sfile, TikTok, YouTube, Pinterest, KBBI</p>
+                </div>
+                <div class="feature-card" onclick="showSection('islamic')">
+                    <h3><i class="fas fa-mosque"></i> Islamic</h3>
+                    <p>Jadwal sholat berdasarkan kota</p>
+                </div>
+                <div class="feature-card" onclick="showSection('imagecreator')">
+                    <h3><i class="fas fa-image"></i> Image Creator</h3>
+                    <p>13+ tools untuk edit dan buat gambar: Remini, Remove BG, Upscale, dll</p>
+                </div>
+                <div class="feature-card" onclick="showSection('developer')">
+                    <h3><i class="fas fa-user"></i> About Developer</h3>
+                    <p>Informasi tentang pembuat website ini</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download Section -->
+        <section id="download" class="section">
+            <h2 class="section-title"><i class="fas fa-download"></i> Download Tools</h2>
+            <div class="feature-grid">
+                <div class="feature-card" onclick="showDownloadForm('tiktok')">
+                    <h3><i class="fab fa-tiktok"></i> TikTok Downloader</h3>
+                    <p>Download video TikTok tanpa watermark</p>
+                </div>
+                <div class="feature-card" onclick="showDownloadForm('facebook')">
+                    <h3><i class="fab fa-facebook"></i> Facebook Downloader</h3>
+                    <p>Download video dari Facebook</p>
+                </div>
+                <div class="feature-card" onclick="showDownloadForm('pinterest')">
+                    <h3><i class="fab fa-pinterest"></i> Pinterest Downloader</h3>
+                    <p>Download gambar/video dari Pinterest</p>
+                </div>
+                <div class="feature-card" onclick="showDownloadForm('capcut')">
+                    <h3><i class="fas fa-video"></i> CapCut Downloader</h3>
+                    <p>Download video CapCut</p>
+                </div>
+                <div class="feature-card" onclick="showDownloadForm('snackvideo')">
+                    <h3><i class="fas fa-film"></i> Snack Video Downloader</h3>
+                    <p>Download video dari Snack Video</p>
+                </div>
+                <div class="feature-card" onclick="showDownloadForm('mediafire')">
+                    <h3><i class="fas fa-cloud-download-alt"></i> MediaFire Downloader</h3>
+                    <p>Download file dari MediaFire</p>
+                </div>
+                <div class="feature-card" onclick="showDownloadForm('spotify')">
+                    <h3><i class="fab fa-spotify"></i> Spotify Downloader</h3>
+                    <p>Download musik dari Spotify</p>
+                </div>
+                <div class="feature-card" onclick="showDownloadForm('xnxx')">
+                    <h3><i class="fas fa-video"></i> XNXX Downloader</h3>
+                    <p>Download video XNXX</p>
+                </div>
+                <div class="feature-card" onclick="showDownloadForm('terabox')">
+                    <h3><i class="fas fa-box"></i> TeraBox Downloader</h3>
+                    <p>Download file dari TeraBox</p>
+                </div>
+            </div>
+            <div id="downloadFormContainer"></div>
+        </section>
+
+        <!-- Crypto Section -->
+        <section id="crypto" class="section">
+            <h2 class="section-title"><i class="fas fa-lock"></i> Encrypt & Decrypt</h2>
+            <div class="feature-grid">
+                <div class="feature-card" onclick="showCryptoForm('encrypt', 'single')">
+                    <h3><i class="fas fa-key"></i> Encrypt Single Key</h3>
+                    <p>Enkripsi data dengan single key</p>
+                </div>
+                <div class="feature-card" onclick="showCryptoForm('encrypt', 'double')">
+                    <h3><i class="fas fa-lock"></i> Encrypt Double Key</h3>
+                    <p>Enkripsi data dengan double key</p>
+                </div>
+                <div class="feature-card" onclick="showCryptoForm('decrypt', 'single')">
+                    <h3><i class="fas fa-unlock"></i> Decrypt Single Key</h3>
+                    <p>Dekripsi data dengan single key</p>
+                </div>
+                <div class="feature-card" onclick="showCryptoForm('decrypt', 'double')">
+                    <h3><i class="fas fa-unlock-alt"></i> Decrypt Double Key</h3>
+                    <p>Dekripsi data dengan double key</p>
+                </div>
+            </div>
+            <div id="cryptoFormContainer"></div>
+        </section>
+
+        <!-- Voucher Section -->
+        <section id="voucher" class="section">
+            <h2 class="section-title"><i class="fas fa-ticket"></i> Cek Voucher</h2>
+            <div class="feature-grid">
+                <div class="feature-card" onclick="showVoucherForm('axis')">
+                    <h3><i class="fas fa-mobile-alt"></i> Axis</h3>
+                    <p>Cek voucher Axis</p>
+                </div>
+                <div class="feature-card" onclick="showVoucherForm('byu')">
+                    <h3><i class="fas fa-mobile-alt"></i> By.U</h3>
+                    <p>Cek voucher By.U</p>
+                </div>
+                <div class="feature-card" onclick="showVoucherForm('indosat')">
+                    <h3><i class="fas fa-mobile-alt"></i> Indosat</h3>
+                    <p>Cek voucher Indosat</p>
+                </div>
+                <div class="feature-card" onclick="showVoucherForm('smartfren')">
+                    <h3><i class="fas fa-mobile-alt"></i> Smartfren</h3>
+                    <p>Cek voucher Smartfren</p>
+                </div>
+                <div class="feature-card" onclick="showVoucherForm('telkomsel')">
+                    <h3><i class="fas fa-mobile-alt"></i> Telkomsel</h3>
+                    <p>Cek voucher Telkomsel</p>
+                </div>
+                <div class="feature-card" onclick="showVoucherForm('xl')">
+                    <h3><i class="fas fa-mobile-alt"></i> XL</h3>
+                    <p>Cek voucher XL</p>
+                </div>
+            </div>
+            <div id="voucherFormContainer"></div>
+        </section>
+
+        <!-- Tools Section -->
+        <section id="tools" class="section">
+            <h2 class="section-title"><i class="fas fa-tools"></i> Tools</h2>
+            <div class="feature-grid">
+                <div class="feature-card" onclick="showToolForm('cekcuaca')">
+                    <h3><i class="fas fa-cloud-sun"></i> Cek Cuaca</h3>
+                    <p>Cek kondisi cuaca</p>
+                </div>
+                <div class="feature-card" onclick="showToolForm('cekgempa')">
+                    <h3><i class="fas fa-house-damage"></i> Cek Gempa</h3>
+                    <p>Info gempa terkini</p>
+                </div>
+                <div class="feature-card" onclick="showToolForm('convert')">
+                    <h3><i class="fas fa-exchange-alt"></i> Convert Module</h3>
+                    <p>Convert berbagai format</p>
+                </div>
+                <div class="feature-card" onclick="showToolForm('emojimix')">
+                    <h3><i class="fas fa-smile"></i> Emoji Mix</h3>
+                    <p>Mix dua emoji jadi satu</p>
+                </div>
+                <div class="feature-card" onclick="showToolForm('emojitogif')">
+                    <h3><i class="fas fa-grin-hearts"></i> Emoji to GIF</h3>
+                    <p>Convert emoji ke GIF</p>
+                </div>
+                <div class="feature-card" onclick="showToolForm('fontinterceptor')">
+                    <h3><i class="fas fa-font"></i> Font Interceptor</h3>
+                    <p>Generate font unik</p>
+                </div>
+                <div class="feature-card" onclick="showToolForm('getcode')">
+                    <h3><i class="fas fa-code"></i> Get Code</h3>
+                    <p>Extract code dari URL</p>
+                </div>
+                <div class="feature-card" onclick="showToolForm('infoqris')">
+                    <h3><i class="fas fa-qrcode"></i> Info QRIS</h3>
+                    <p>Info dari QR QRIS</p>
+                </div>
+                <div class="feature-card" onclick="showToolForm('kodepos')">
+                    <h3><i class="fas fa-map-marker-alt"></i> Kode Pos</h3>
+                    <p>Cari kode pos</p>
+                </div>
+                <div class="feature-card" onclick="showToolForm('nik')">
+                    <h3><i class="fas fa-id-card"></i> NIK Parser</h3>
+                    <p>Parse info dari NIK</p>
+                </div>
+                <div class="feature-card" onclick="showToolForm('ocr')">
+                    <h3><i class="fas fa-file-alt"></i> OCR</h3>
+                    <p>Extract text dari gambar</p>
+                </div>
+                <div class="feature-card" onclick="showToolForm('spamngl')">
+                    <h3><i class="fas fa-paper-plane"></i> Spam NGL</h3>
+                    <p>Spam NGL turbo kombo</p>
+                </div>
+                <div class="feature-card" onclick="showToolForm('ssweb')">
+                    <h3><i class="fas fa-camera"></i> Screenshot Web</h3>
+                    <p>Capture screenshot website</p>
+                </div>
+                <div class="feature-card" onclick="showToolForm('tiktokhashtags')">
+                    <h3><i class="fas fa-hashtag"></i> TikTok Hashtags</h3>
+                    <p>Trending hashtags TikTok</p>
+                </div>
+                <div class="feature-card" onclick="showToolForm('webcheck')">
+                    <h3><i class="fas fa-globe"></i> Web Check</h3>
+                    <p>Cek info website</p>
+                </div>
+                <div class="feature-card" onclick="showToolForm('web2zip')">
+                    <h3><i class="fas fa-file-archive"></i> Web to ZIP</h3>
+                    <p>Download website ke ZIP</p>
+                </div>
+            </div>
+            <div id="toolFormContainer"></div>
+        </section>
+
+        <!-- Search Section -->
+        <section id="search" class="section">
+            <h2 class="section-title"><i class="fas fa-search"></i> Search</h2>
+            <div class="feature-grid">
+                <div class="feature-card" onclick="showSearchForm('playstore')">
+                    <h3><i class="fab fa-google-play"></i> PlayStore Search</h3>
+                    <p>Cari aplikasi di PlayStore</p>
+                </div>
+                <div class="feature-card" onclick="showSearchForm('sfile')">
+                    <h3><i class="fas fa-file"></i> Sfile Search</h3>
+                    <p>Cari file di Sfile</p>
+                </div>
+                <div class="feature-card" onclick="showSearchForm('tiktok')">
+                    <h3><i class="fab fa-tiktok"></i> TikTok Search</h3>
+                    <p>Cari video di TikTok</p>
+                </div>
+                <div class="feature-card" onclick="showSearchForm('youtube')">
+                    <h3><i class="fab fa-youtube"></i> YouTube Search</h3>
+                    <p>Cari video di YouTube</p>
+                </div>
+                <div class="feature-card" onclick="showSearchForm('pinterest')">
+                    <h3><i class="fab fa-pinterest"></i> Pinterest Search</h3>
+                    <p>Cari gambar di Pinterest</p>
+                </div>
+                <div class="feature-card" onclick="showSearchForm('kbbi')">
+                    <h3><i class="fas fa-book"></i> KBBI Search</h3>
+                    <p>Cari kata di KBBI</p>
+                </div>
+            </div>
+            <div id="searchFormContainer"></div>
+        </section>
+
+        <!-- Islamic Section -->
+        <section id="islamic" class="section">
+            <h2 class="section-title"><i class="fas fa-mosque"></i> Islamic</h2>
+            <div class="api-form">
+                <h3><i class="fas fa-pray"></i> Jadwal Sholat</h3>
+                <div class="form-group">
+                    <label for="islamicCity">Nama Kota</label>
+                    <input type="text" id="islamicCity" placeholder="Contoh: Jakarta, Bandung, Surabaya">
+                </div>
+                <button class="btn" onclick="getJadwalSholat()">
+                    <i class="fas fa-search"></i> Cari Jadwal Sholat
+                </button>
+                <div id="islamicLoading" class="loading"></div>
+                <div id="islamicResult" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- Image Creator Section -->
+        <section id="imagecreator" class="section">
+            <h2 class="section-title"><i class="fas fa-image"></i> Image Creator</h2>
+            <div class="feature-grid">
+                <div class="feature-card" onclick="showImageForm('brat')">
+                    <h3><i class="fas fa-image"></i> Brat</h3>
+                    <p>Create Brat style image</p>
+                </div>
+                <div class="feature-card" onclick="showImageForm('bratvid')">
+                    <h3><i class="fas fa-video"></i> Brat Video</h3>
+                    <p>Create Brat style video</p>
+                </div>
+                <div class="feature-card" onclick="showImageForm('iqc')">
+                    <h3><i class="fas fa-brain"></i> IQC</h3>
+                    <p>IQ Certificate generator</p>
+                </div>
+                <div class="feature-card" onclick="showImageForm('nulis')">
+                    <h3><i class="fas fa-pen"></i> Nulis Kertas</h3>
+                    <p>Generate tulisan tangan</p>
+                </div>
+                <div class="feature-card" onclick="showImageForm('remini')">
+                    <h3><i class="fas fa-magic"></i> Remini</h3>
+                    <p>Enhance image quality</p>
+                </div>
+                <div class="feature-card" onclick="showImageForm('removebg')">
+                    <h3><i class="fas fa-eraser"></i> Remove BG</h3>
+                    <p>Remove background gambar</p>
+                </div>
+                <div class="feature-card" onclick="showImageForm('tochibi')">
+                    <h3><i class="fas fa-child"></i> To Chibi</h3>
+                    <p>Convert ke style chibi</p>
+                </div>
+                <div class="feature-card" onclick="showImageForm('tofigur')">
+                    <h3><i class="fas fa-user-circle"></i> To Figure</h3>
+                    <p>Convert ke figur</p>
+                </div>
+                <div class="feature-card" onclick="showImageForm('togunung')">
+                    <h3><i class="fas fa-mountain"></i> To Gunung</h3>
+                    <p>Effect gunung</p>
+                </div>
+                <div class="feature-card" onclick="showImageForm('tohitam')">
+                    <h3><i class="fas fa-adjust"></i> To Hitam Putih</h3>
+                    <p>Convert ke hitam putih</p>
+                </div>
+                <div class="feature-card" onclick="showImageForm('txt2img')">
+                    <h3><i class="fas fa-text-width"></i> Text to Image</h3>
+                    <p>Generate image dari text</p>
+                </div>
+                <div class="feature-card" onclick="showImageForm('unblur')">
+                    <h3><i class="fas fa-eye"></i> Unblur Photo</h3>
+                    <p>Hilangkan blur foto</p>
+                </div>
+                <div class="feature-card" onclick="showImageForm('upscale')">
+                    <h3><i class="fas fa-expand"></i> Upscale</h3>
+                    <p>Upscale image quality</p>
+                </div>
+            </div>
+            <div id="imageFormContainer"></div>
+        </section>
+
+        <!-- Developer Section -->
+        <section id="developer" class="section">
+            <div class="developer-card">
+                <div class="developer-avatar">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="developer-name">Fikri Developer</div>
+                <div class="developer-title">Full Stack Developer & API Specialist</div>
+                <div class="developer-bio">
+                    <p>Halo! Saya adalah developer yang passionate dalam mengembangkan solusi web dan API.
+                    Website Multi-API Tools ini dibuat untuk memudahkan akses berbagai layanan API dalam satu platform yang terintegrasi.</p>
+                    <p>Dengan pengalaman dalam pengembangan web modern, saya berkomitmen untuk menyediakan tools yang stabil,
+                    cepat, dan mudah digunakan untuk semua kebutuhan Anda.</p>
+                </div>
+                <div class="social-links">
+                    <a href="https://github.com" target="_blank" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="mailto:developer@example.com" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+                    <h3 style="margin-bottom: 1rem;"><i class="fas fa-star"></i> Skills & Technologies</h3>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                        <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px;">HTML5</span>
+                        <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px;">CSS3</span>
+                        <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px;">JavaScript</span>
+                        <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px;">API Integration</span>
+                        <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px;">REST API</span>
+                        <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px;">UI/UX Design</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Multi-API Tools Platform. Created by Fikri Developer. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Powered by <a href="https://api.fikmydomainsz.xyz" style="color: var(--primary); text-decoration: none;">FikAPI</a></p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Modal
+        function showModal(content) {
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Download Forms
+        function showDownloadForm(platform) {
+            const container = document.getElementById('downloadFormContainer');
+            const platforms = {
+                'tiktok': { name: 'TikTok', icon: 'fab fa-tiktok', param: 'url', placeholder: 'https://vt.tiktok.com/...' },
+                'facebook': { name: 'Facebook', icon: 'fab fa-facebook', param: 'url', placeholder: 'https://www.facebook.com/...' },
+                'pinterest': { name: 'Pinterest', icon: 'fab fa-pinterest', param: 'url', placeholder: 'https://pin.it/...' },
+                'capcut': { name: 'CapCut', icon: 'fas fa-video', param: 'url', placeholder: 'https://www.capcut.com/...' },
+                'snackvideo': { name: 'Snack Video', icon: 'fas fa-film', param: 'url', placeholder: 'URL Snack Video' },
+                'mediafire': { name: 'MediaFire', icon: 'fas fa-cloud-download-alt', param: 'url', placeholder: 'https://www.mediafire.com/...' },
+                'spotify': { name: 'Spotify', icon: 'fab fa-spotify', param: 'url', placeholder: 'https://open.spotify.com/...' },
+                'xnxx': { name: 'XNXX', icon: 'fas fa-video', param: 'url', placeholder: 'URL XNXX' },
+                'terabox': { name: 'TeraBox', icon: 'fas fa-box', param: 'url', placeholder: 'URL TeraBox' }
+            };
+
+            const config = platforms[platform];
+            container.innerHTML = `
+                <div class="api-form">
+                    <h3><i class="${config.icon}"></i> ${config.name} Downloader</h3>
+                    <div class="form-group">
+                        <label>URL ${config.name}</label>
+                        <input type="url" id="download_url" placeholder="${config.placeholder}">
+                    </div>
+                    <button class="btn" onclick="downloadContent('${platform}')">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                    <div id="downloadLoading" class="loading"><div class="spinner"></div><p>Memproses download...</p></div>
+                    <div id="downloadResult" class="result-box"></div>
+                </div>
+            `;
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function downloadContent(platform) {
+            const url = document.getElementById('download_url').value;
+            const loadingEl = document.getElementById('downloadLoading');
+            const resultEl = document.getElementById('downloadResult');
+
+            if (!url) {
+                alert('Masukkan URL terlebih dahulu!');
+                return;
+            }
+
+            loadingEl.classList.add('active');
+            resultEl.className = 'result-box';
+            resultEl.innerHTML = '';
+
+            try {
+                const apiUrl = `https://api.fikmydomainsz.xyz/download/${platform}?url=${encodeURIComponent(url)}`;
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                loadingEl.classList.remove('active');
+
+                if (data.status === 'success' || data.result) {
+                    resultEl.className = 'result-box success';
+                    resultEl.innerHTML = `
+                        <h4><i class="fas fa-check-circle"></i> Download Berhasil!</h4>
+                        <div class="result-content">
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(data.message || 'Download gagal');
+                }
+            } catch (error) {
+                loadingEl.classList.remove('active');
+                resultEl.className = 'result-box error';
+                resultEl.innerHTML = `
+                    <h4><i class="fas fa-exclamation-circle"></i> Error</h4>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+
+        // Crypto Forms
+        function showCryptoForm(action, keyType) {
+            const container = document.getElementById('cryptoFormContainer');
+            const isEncrypt = action === 'encrypt';
+            const apiEndpoint = isEncrypt ? (keyType === 'double' ? 'encrypt2' : 'encrypt') : 'decrypt';
+
+            container.innerHTML = `
+                <div class="api-form">
+                    <h3><i class="fas fa-${isEncrypt ? 'lock' : 'unlock'}"></i> ${isEncrypt ? 'Encrypt' : 'Decrypt'} - ${keyType === 'double' ? 'Double' : 'Single'} Key</h3>
+                    <div class="form-group">
+                        <label>Text ${isEncrypt ? 'untuk dienkripsi' : 'untuk didekripsi'}</label>
+                        <textarea id="crypto_text" rows="4" placeholder="Masukkan text..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Key ${keyType === 'double' ? '1' : ''}</label>
+                        <input type="text" id="crypto_key1" placeholder="Masukkan key...">
+                    </div>
+                    ${keyType === 'double' ? `
+                    <div class="form-group">
+                        <label>Key 2</label>
+                        <input type="text" id="crypto_key2" placeholder="Masukkan key kedua...">
+                    </div>
+                    ` : ''}
+                    <button class="btn" onclick="processCrypto('${apiEndpoint}', '${keyType}')">
+                        <i class="fas fa-${isEncrypt ? 'lock' : 'unlock'}"></i> ${isEncrypt ? 'Encrypt' : 'Decrypt'}
+                    </button>
+                    <div id="cryptoLoading" class="loading"><div class="spinner"></div><p>Memproses...</p></div>
+                    <div id="cryptoResult" class="result-box"></div>
+                </div>
+            `;
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function processCrypto(endpoint, keyType) {
+            const text = document.getElementById('crypto_text').value;
+            const key1 = document.getElementById('crypto_key1').value;
+            const key2 = keyType === 'double' ? document.getElementById('crypto_key2').value : null;
+            const loadingEl = document.getElementById('cryptoLoading');
+            const resultEl = document.getElementById('cryptoResult');
+
+            if (!text || !key1 || (keyType === 'double' && !key2)) {
+                alert('Semua field harus diisi!');
+                return;
+            }
+
+            loadingEl.classList.add('active');
+            resultEl.className = 'result-box';
+            resultEl.innerHTML = '';
+
+            try {
+                let apiUrl = `https://api.fikmydomainsz.xyz/crypto/${endpoint}?text=${encodeURIComponent(text)}&key=${encodeURIComponent(key1)}`;
+                if (keyType === 'double') {
+                    apiUrl += `&key2=${encodeURIComponent(key2)}`;
+                }
+
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                loadingEl.classList.remove('active');
+
+                if (data.status === 'success' || data.result) {
+                    resultEl.className = 'result-box success';
+                    resultEl.innerHTML = `
+                        <h4><i class="fas fa-check-circle"></i> Berhasil!</h4>
+                        <div class="result-content">
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(data.message || 'Proses gagal');
+                }
+            } catch (error) {
+                loadingEl.classList.remove('active');
+                resultEl.className = 'result-box error';
+                resultEl.innerHTML = `
+                    <h4><i class="fas fa-exclamation-circle"></i> Error</h4>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+
+        // Voucher Forms
+        function showVoucherForm(provider) {
+            const container = document.getElementById('voucherFormContainer');
+            const providers = {
+                'axis': { name: 'Axis', icon: 'fas fa-mobile-alt' },
+                'byu': { name: 'By.U', icon: 'fas fa-mobile-alt' },
+                'indosat': { name: 'Indosat', icon: 'fas fa-mobile-alt' },
+                'smartfren': { name: 'Smartfren', icon: 'fas fa-mobile-alt' },
+                'telkomsel': { name: 'Telkomsel', icon: 'fas fa-mobile-alt' },
+                'xl': { name: 'XL', icon: 'fas fa-mobile-alt' }
+            };
+
+            const config = providers[provider];
+            container.innerHTML = `
+                <div class="api-form">
+                    <h3><i class="${config.icon}"></i> Cek Voucher ${config.name}</h3>
+                    <div class="form-group">
+                        <label>Kode Voucher</label>
+                        <input type="text" id="voucher_code" placeholder="Masukkan kode voucher...">
+                    </div>
+                    <button class="btn" onclick="checkVoucher('${provider}')">
+                        <i class="fas fa-search"></i> Cek Voucher
+                    </button>
+                    <div id="voucherLoading" class="loading"><div class="spinner"></div><p>Mengecek voucher...</p></div>
+                    <div id="voucherResult" class="result-box"></div>
+                </div>
+            `;
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function checkVoucher(provider) {
+            const code = document.getElementById('voucher_code').value;
+            const loadingEl = document.getElementById('voucherLoading');
+            const resultEl = document.getElementById('voucherResult');
+
+            if (!code) {
+                alert('Masukkan kode voucher!');
+                return;
+            }
+
+            loadingEl.classList.add('active');
+            resultEl.className = 'result-box';
+            resultEl.innerHTML = '';
+
+            try {
+                const apiUrl = `https://api.fikmydomainsz.xyz/voucher/${provider}?code=${encodeURIComponent(code)}`;
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                loadingEl.classList.remove('active');
+
+                if (data.status === 'success' || data.result) {
+                    resultEl.className = 'result-box success';
+                    resultEl.innerHTML = `
+                        <h4><i class="fas fa-check-circle"></i> Voucher Ditemukan!</h4>
+                        <div class="result-content">
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(data.message || 'Voucher tidak ditemukan');
+                }
+            } catch (error) {
+                loadingEl.classList.remove('active');
+                resultEl.className = 'result-box error';
+                resultEl.innerHTML = `
+                    <h4><i class="fas fa-exclamation-circle"></i> Error</h4>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+
+        // Tools Forms
+        function showToolForm(tool) {
+            const container = document.getElementById('toolFormContainer');
+            const tools = {
+                'cekcuaca': { name: 'Cek Cuaca', icon: 'fas fa-cloud-sun', fields: [{ id: 'city', label: 'Nama Kota', type: 'text', placeholder: 'Jakarta' }] },
+                'cekgempa': { name: 'Cek Gempa', icon: 'fas fa-house-damage', fields: [] },
+                'convert': { name: 'Convert', icon: 'fas fa-exchange-alt', fields: [{ id: 'from', label: 'From', type: 'text', placeholder: 'USD' }, { id: 'to', label: 'To', type: 'text', placeholder: 'IDR' }, { id: 'amount', label: 'Amount', type: 'number', placeholder: '100' }] },
+                'emojimix': { name: 'Emoji Mix', icon: 'fas fa-smile', fields: [{ id: 'emoji1', label: 'Emoji 1', type: 'text', placeholder: '😀' }, { id: 'emoji2', label: 'Emoji 2', type: 'text', placeholder: '😍' }] },
+                'emojitogif': { name: 'Emoji to GIF', icon: 'fas fa-grin-hearts', fields: [{ id: 'emoji', label: 'Emoji', type: 'text', placeholder: '😀' }] },
+                'fontinterceptor': { name: 'Font Interceptor', icon: 'fas fa-font', fields: [{ id: 'text', label: 'Text', type: 'text', placeholder: 'Hello World' }] },
+                'getcode': { name: 'Get Code', icon: 'fas fa-code', fields: [{ id: 'url', label: 'URL', type: 'url', placeholder: 'https://example.com' }] },
+                'infoqris': { name: 'Info QRIS', icon: 'fas fa-qrcode', fields: [{ id: 'qr', label: 'QR Data', type: 'text', placeholder: 'Data QR QRIS' }] },
+                'kodepos': { name: 'Kode Pos', icon: 'fas fa-map-marker-alt', fields: [{ id: 'kota', label: 'Kota', type: 'text', placeholder: 'Jakarta' }] },
+                'nik': { name: 'NIK Parser', icon: 'fas fa-id-card', fields: [{ id: 'nik', label: 'NIK', type: 'text', placeholder: '3201234567890123' }] },
+                'ocr': { name: 'OCR', icon: 'fas fa-file-alt', fields: [{ id: 'image', label: 'URL Gambar', type: 'url', placeholder: 'https://example.com/image.jpg' }] },
+                'spamngl': { name: 'Spam NGL', icon: 'fas fa-paper-plane', fields: [{ id: 'username', label: 'Username', type: 'text', placeholder: 'username' }, { id: 'message', label: 'Message', type: 'text', placeholder: 'Pesan' }, { id: 'amount', label: 'Jumlah', type: 'number', placeholder: '10' }] },
+                'ssweb': { name: 'Screenshot Web', icon: 'fas fa-camera', fields: [{ id: 'url', label: 'URL Website', type: 'url', placeholder: 'https://example.com' }] },
+                'tiktokhashtags': { name: 'TikTok Hashtags', icon: 'fas fa-hashtag', fields: [{ id: 'hashtag', label: 'Hashtag', type: 'text', placeholder: 'viral' }] },
+                'webcheck': { name: 'Web Check', icon: 'fas fa-globe', fields: [{ id: 'url', label: 'URL Website', type: 'url', placeholder: 'https://example.com' }] },
+                'web2zip': { name: 'Web to ZIP', icon: 'fas fa-file-archive', fields: [{ id: 'url', label: 'URL Website', type: 'url', placeholder: 'https://example.com' }] }
+            };
+
+            const config = tools[tool];
+            let fieldsHTML = '';
+
+            if (config.fields.length === 0) {
+                fieldsHTML = '<p>Tool ini tidak memerlukan input parameter.</p>';
+            } else {
+                config.fields.forEach(field => {
+                    fieldsHTML += `
+                        <div class="form-group">
+                            <label>${field.label}</label>
+                            <input type="${field.type}" id="tool_${field.id}" placeholder="${field.placeholder}">
+                        </div>
+                    `;
+                });
+            }
+
+            container.innerHTML = `
+                <div class="api-form">
+                    <h3><i class="${config.icon}"></i> ${config.name}</h3>
+                    ${fieldsHTML}
+                    <button class="btn" onclick="executeTool('${tool}')">
+                        <i class="fas fa-play"></i> Jalankan
+                    </button>
+                    <div id="toolLoading" class="loading"><div class="spinner"></div><p>Memproses...</p></div>
+                    <div id="toolResult" class="result-box"></div>
+                </div>
+            `;
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function executeTool(tool) {
+            const loadingEl = document.getElementById('toolLoading');
+            const resultEl = document.getElementById('toolResult');
+
+            loadingEl.classList.add('active');
+            resultEl.className = 'result-box';
+            resultEl.innerHTML = '';
+
+            try {
+                let apiUrl = `https://api.fikmydomainsz.xyz/tools/${tool}`;
+                const params = new URLSearchParams();
+
+                // Collect form data
+                document.querySelectorAll('[id^="tool_"]').forEach(input => {
+                    const paramName = input.id.replace('tool_', '');
+                    if (input.value) {
+                        params.append(paramName, input.value);
+                    }
+                });
+
+                if (params.toString()) {
+                    apiUrl += `?${params.toString()}`;
+                }
+
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                loadingEl.classList.remove('active');
+
+                if (data.status === 'success' || data.result) {
+                    resultEl.className = 'result-box success';
+                    resultEl.innerHTML = `
+                        <h4><i class="fas fa-check-circle"></i> Berhasil!</h4>
+                        <div class="result-content">
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(data.message || 'Tool execution failed');
+                }
+            } catch (error) {
+                loadingEl.classList.remove('active');
+                resultEl.className = 'result-box error';
+                resultEl.innerHTML = `
+                    <h4><i class="fas fa-exclamation-circle"></i> Error</h4>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+
+        // Search Forms
+        function showSearchForm(platform) {
+            const container = document.getElementById('searchFormContainer');
+            const platforms = {
+                'playstore': { name: 'PlayStore', icon: 'fab fa-google-play', param: 'query' },
+                'sfile': { name: 'Sfile', icon: 'fas fa-file', param: 'query' },
+                'tiktok': { name: 'TikTok', icon: 'fab fa-tiktok', param: 'query' },
+                'youtube': { name: 'YouTube', icon: 'fab fa-youtube', param: 'query' },
+                'pinterest': { name: 'Pinterest', icon: 'fab fa-pinterest', param: 'query' },
+                'kbbi': { name: 'KBBI', icon: 'fas fa-book', param: 'word' }
+            };
+
+            const config = platforms[platform];
+            container.innerHTML = `
+                <div class="api-form">
+                    <h3><i class="${config.icon}"></i> ${config.name} Search</h3>
+                    <div class="form-group">
+                        <label>Kata Kunci Pencarian</label>
+                        <input type="text" id="search_query" placeholder="Masukkan kata kunci...">
+                    </div>
+                    <button class="btn" onclick="searchContent('${platform}')">
+                        <i class="fas fa-search"></i> Cari
+                    </button>
+                    <div id="searchLoading" class="loading"><div class="spinner"></div><p>Mencari...</p></div>
+                    <div id="searchResult" class="result-box"></div>
+                </div>
+            `;
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function searchContent(platform) {
+            const query = document.getElementById('search_query').value;
+            const loadingEl = document.getElementById('searchLoading');
+            const resultEl = document.getElementById('searchResult');
+
+            if (!query) {
+                alert('Masukkan kata kunci pencarian!');
+                return;
+            }
+
+            loadingEl.classList.add('active');
+            resultEl.className = 'result-box';
+            resultEl.innerHTML = '';
+
+            try {
+                const paramName = platform === 'kbbi' ? 'word' : 'query';
+                const apiUrl = `https://api.fikmydomainsz.xyz/search/${platform}?${paramName}=${encodeURIComponent(query)}`;
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                loadingEl.classList.remove('active');
+
+                if (data.status === 'success' || data.result) {
+                    resultEl.className = 'result-box success';
+                    resultEl.innerHTML = `
+                        <h4><i class="fas fa-check-circle"></i> Hasil Pencarian</h4>
+                        <div class="result-content">
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(data.message || 'Pencarian gagal');
+                }
+            } catch (error) {
+                loadingEl.classList.remove('active');
+                resultEl.className = 'result-box error';
+                resultEl.innerHTML = `
+                    <h4><i class="fas fa-exclamation-circle"></i> Error</h4>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+
+        // Islamic - Jadwal Sholat
+        async function getJadwalSholat() {
+            const city = document.getElementById('islamicCity').value;
+            const loadingEl = document.getElementById('islamicLoading');
+            const resultEl = document.getElementById('islamicResult');
+
+            if (!city) {
+                alert('Masukkan nama kota!');
+                return;
+            }
+
+            loadingEl.classList.add('active');
+            loadingEl.innerHTML = '<div class="spinner"></div><p>Mengambil jadwal sholat...</p>';
+            resultEl.className = 'result-box';
+            resultEl.innerHTML = '';
+
+            try {
+                const apiUrl = `https://api.fikmydomainsz.xyz/islamic/kota?kota=${encodeURIComponent(city)}`;
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                loadingEl.classList.remove('active');
+
+                if (data.status === 'success' || data.result) {
+                    resultEl.className = 'result-box success';
+                    resultEl.innerHTML = `
+                        <h4><i class="fas fa-check-circle"></i> Jadwal Sholat ${city}</h4>
+                        <div class="result-content">
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(data.message || 'Kota tidak ditemukan');
+                }
+            } catch (error) {
+                loadingEl.classList.remove('active');
+                resultEl.className = 'result-box error';
+                resultEl.innerHTML = `
+                    <h4><i class="fas fa-exclamation-circle"></i> Error</h4>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+
+        // Image Creator Forms
+        function showImageForm(tool) {
+            const container = document.getElementById('imageFormContainer');
+            const tools = {
+                'brat': { name: 'Brat', icon: 'fas fa-image', fields: [{ id: 'text', label: 'Text', type: 'text', placeholder: 'Text for brat' }] },
+                'bratvid': { name: 'Brat Video', icon: 'fas fa-video', fields: [{ id: 'text', label: 'Text', type: 'text', placeholder: 'Text for brat video' }] },
+                'iqc': { name: 'IQC', icon: 'fas fa-brain', fields: [{ id: 'name', label: 'Name', type: 'text', placeholder: 'Your name' }, { id: 'iq', label: 'IQ', type: 'number', placeholder: '100' }] },
+                'nulis': { name: 'Nulis Kertas', icon: 'fas fa-pen', fields: [{ id: 'text', label: 'Text', type: 'textarea', placeholder: 'Text to write' }] },
+                'remini': { name: 'Remini', icon: 'fas fa-magic', fields: [{ id: 'image', label: 'URL Gambar', type: 'url', placeholder: 'https://example.com/image.jpg' }] },
+                'removebg': { name: 'Remove BG', icon: 'fas fa-eraser', fields: [{ id: 'image', label: 'URL Gambar', type: 'url', placeholder: 'https://example.com/image.jpg' }] },
+                'tochibi': { name: 'To Chibi', icon: 'fas fa-child', fields: [{ id: 'image', label: 'URL Gambar', type: 'url', placeholder: 'https://example.com/image.jpg' }] },
+                'tofigur': { name: 'To Figure', icon: 'fas fa-user-circle', fields: [{ id: 'image', label: 'URL Gambar', type: 'url', placeholder: 'https://example.com/image.jpg' }] },
+                'togunung': { name: 'To Gunung', icon: 'fas fa-mountain', fields: [{ id: 'image', label: 'URL Gambar', type: 'url', placeholder: 'https://example.com/image.jpg' }] },
+                'tohitam': { name: 'To Hitam Putih', icon: 'fas fa-adjust', fields: [{ id: 'image', label: 'URL Gambar', type: 'url', placeholder: 'https://example.com/image.jpg' }] },
+                'txt2img': { name: 'Text to Image', icon: 'fas fa-text-width', fields: [{ id: 'prompt', label: 'Prompt', type: 'textarea', placeholder: 'Describe the image' }] },
+                'unblur': { name: 'Unblur', icon: 'fas fa-eye', fields: [{ id: 'image', label: 'URL Gambar', type: 'url', placeholder: 'https://example.com/image.jpg' }] },
+                'upscale': { name: 'Upscale', icon: 'fas fa-expand', fields: [{ id: 'image', label: 'URL Gambar', type: 'url', placeholder: 'https://example.com/image.jpg' }] }
+            };
+
+            const config = tools[tool];
+            let fieldsHTML = '';
+
+            config.fields.forEach(field => {
+                if (field.type === 'textarea') {
+                    fieldsHTML += `
+                        <div class="form-group">
+                            <label>${field.label}</label>
+                            <textarea id="image_${field.id}" rows="4" placeholder="${field.placeholder}"></textarea>
+                        </div>
+                    `;
+                } else {
+                    fieldsHTML += `
+                        <div class="form-group">
+                            <label>${field.label}</label>
+                            <input type="${field.type}" id="image_${field.id}" placeholder="${field.placeholder}">
+                        </div>
+                    `;
+                }
+            });
+
+            container.innerHTML = `
+                <div class="api-form">
+                    <h3><i class="${config.icon}"></i> ${config.name}</h3>
+                    ${fieldsHTML}
+                    <button class="btn" onclick="processImage('${tool}')">
+                        <i class="fas fa-magic"></i> Proses
+                    </button>
+                    <div id="imageLoading" class="loading"><div class="spinner"></div><p>Memproses gambar...</p></div>
+                    <div id="imageResult" class="result-box"></div>
+                </div>
+            `;
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function processImage(tool) {
+            const loadingEl = document.getElementById('imageLoading');
+            const resultEl = document.getElementById('imageResult');
+
+            loadingEl.classList.add('active');
+            resultEl.className = 'result-box';
+            resultEl.innerHTML = '';
+
+            try {
+                let apiUrl = `https://api.fikmydomainsz.xyz/imagecreator/${tool}`;
+                const params = new URLSearchParams();
+
+                // Collect form data
+                document.querySelectorAll('[id^="image_"]').forEach(input => {
+                    const paramName = input.id.replace('image_', '');
+                    if (input.value) {
+                        params.append(paramName, input.value);
+                    }
+                });
+
+                if (params.toString()) {
+                    apiUrl += `?${params.toString()}`;
+                }
+
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                loadingEl.classList.remove('active');
+
+                if (data.status === 'success' || data.result) {
+                    resultEl.className = 'result-box success';
+                    resultEl.innerHTML = `
+                        <h4><i class="fas fa-check-circle"></i> Berhasil!</h4>
+                        <div class="result-content">
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(data.message || 'Image processing failed');
+                }
+            } catch (error) {
+                loadingEl.classList.remove('active');
+                resultEl.className = 'result-box error';
+                resultEl.innerHTML = `
+                    <h4><i class="fas fa-exclamation-circle"></i> Error</h4>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
